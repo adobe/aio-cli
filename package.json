@@ -137,7 +137,7 @@
     "gen-health": "node bin/gen-health-table.js",
     "prepack": "npm run check-overrides && oclif manifest && oclif readme",
     "version": "oclif readme && git add README.md",
-    "e2e": "jest --collectCoverage=false --testRegex './e2e/e2e.js'",
+    "e2e": "jest --collectCoverage=false --testRegex 'e2e/(.+\\.)?e2e\\.js$'",
     "check-overrides": "node bin/check-overrides.js",
     "check-overrides:md": "node bin/check-overrides.js --markdown"
   }

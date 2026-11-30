@@ -87,7 +87,7 @@ describe('bundled plugins (offline)', () => {
     await fse.rm(tmpDir, { recursive: true, force: true })
   })
 
-  test('every bundled plugin is installed and every command module loads', async () => {
+  test('every bundled plugin is installed and every command module loads and renders help', async () => {
     // A dependency change can break a plugin only when one of its commands
     // is run, e.g. an ESM-only package that a plugin require()s fails on
     // Node 20.17. Load every command module to catch that for all commands.
@@ -98,6 +98,7 @@ describe('bundled plugins (offline)', () => {
     expect(report.plugins).toEqual(expect.arrayContaining(BUNDLED_PLUGINS))
     expect(report.commands.length).toBeGreaterThan(0)
     expect(report.failures).toEqual([])
+    expect(report.helpFailures).toEqual([])
   })
 
   test('certificate generate, fingerprint and verify', async () => {

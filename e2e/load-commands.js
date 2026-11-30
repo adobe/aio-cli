@@ -10,13 +10,15 @@ governing permissions and limitations under the License.
 */
 
 // Loads the module of every command shipped with the CLI (root and bundled
-// plugins) and writes a JSON report to the file given as the first argument.
-// e2e.js runs this in a separate Node process so the result reflects the real
-// Node module loader, e.g. a require() of an ESM-only dependency on Node 20.17.
+// plugins), renders its help with the CLI's help class, and writes a JSON
+// report to the file given as the first argument. e2e.js runs this in a
+// separate Node process so the result reflects the real Node module loader,
+// e.g. a require() of an ESM-only dependency on Node 20.17.
 
 const fs = require('fs')
 const path = require('path')
 const { Config } = require('@oclif/core')
+const CustomHelp = require('../src/custom-help')
 
 const main = async (reportFile) => {
   const config = await Config.load(path.resolve(__dirname, '..'))
@@ -24,8 +26,10 @@ const main = async (reportFile) => {
   const report = {
     plugins: corePlugins.map(plugin => plugin.name),
     commands: [],
-    failures: []
+    failures: [],
+    helpFailures: []
   }
+  const help = new CustomHelp(config, { stripAnsi: true })
 
   for (const plugin of corePlugins) {
     for (const command of plugin.commands) {
@@ -34,6 +38,14 @@ const main = async (reportFile) => {
         await command.load()
       } catch (error) {
         report.failures.push(`${command.id} (${plugin.name}): ${error.code || error.name} ${error.message.split('\n')[0]}`)
+      }
+      try {
+        const output = help.formatCommand(command)
+        if (!output.includes('USAGE')) {
+          report.helpFailures.push(`${command.id} (${plugin.name}): help has no USAGE section`)
+        }
+      } catch (error) {
+        report.helpFailures.push(`${command.id} (${plugin.name}): ${error.name} ${error.message.split('\n')[0]}`)
       }
     }
   }
