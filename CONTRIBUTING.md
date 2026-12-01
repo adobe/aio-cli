@@ -20,10 +20,31 @@ Lastly, please follow the [pull request template](PULL_REQUEST_TEMPLATE.md) when
 
 ## End-to-end tests
 
-The `E2E tests` GitHub Actions workflow runs after each push to `master`, including
-merged pull requests, and can also be started manually using `workflow_dispatch`.
-It uses Node.js 22 on Ubuntu and installs dependencies from the committed lockfile.
-This is a post-merge regression check, not a merge or publishing gate.
+The `E2E tests` GitHub Actions workflow runs on pull requests to `master`, after each
+push to `master` (including merged pull requests), and manually using `workflow_dispatch`.
+It runs on Ubuntu with Node.js 20.17.0 (the minimum in `engines`), 22 and 24, and installs
+dependencies from the committed lockfile.
+
+The suites in `e2e/` run the real `bin/run` and need no Adobe login. Tests in
+`e2e/*.e2e.js` use a temporary home, config, data and cache directory, and ignore `AIO_*`
+and `WSK_*` variables set in your shell, so they do not change your own aio setup.
+
+- `e2e.js`: errors render through oclif; every bundled plugin is installed; every command
+  module loads and renders help; `aio certificate` and `aio config`; `aio app init` with
+  `npm install`
+- `cli.e2e.js`: version, help and the `rt` alias, unknown commands, `aio info`, telemetry
+  opt-in and opt-out, the update notice, and autocomplete
+- `config.e2e.js`: global and local config, `.env` and environment variable overrides,
+  `aio where`, `aio console where` and `aio auth ctx`
+- `runtime.e2e.js`: `aio rt property` and the error when no credentials are set
+- `plugins.e2e.js`: link, install, run, help, completion, rollback and uninstall of a
+  fixture plugin
+- `app.e2e.js`: `aio app init` with each linter, `app info`, `app add/delete ci`,
+  `app delete action`, `app build`, `app pack` and `app dev` on a fixture app
+- `network.e2e.js`: `aio discover` and `aio update --list` against the npm registry
+
+Only `network.e2e.js` and the `cli init test` test in `e2e.js` (which runs `npm install`)
+need network access. The other tests pass with outbound network blocked.
 
 To run the same suite locally:
 
