@@ -49,6 +49,15 @@ test('errors render through oclif, not Node\'s uncaught-exception printer', asyn
   expect(result.stderr).not.toMatch(/^\s+\^\s*$/m)
 })
 
+test('commands returning a value do not pass it to flush as a timeout', async () => {
+  // `plugins --json` resolves `run()` with its result; forwarding that to
+  // `flush(ms)` makes Node warn about a NaN timeout.
+  const result = await execa('node', [BIN_RUN, 'plugins', '--json'], { reject: false })
+
+  expect(result.exitCode).toBe(0)
+  expect(result.stderr).not.toMatch(/TimeoutNaNWarning/)
+})
+
 test('cli init test', async () => {
   const testFolder = 'e2e_test_run'
 
