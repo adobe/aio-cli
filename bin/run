@@ -25,9 +25,10 @@ process.stdout.setMaxListeners(30)
 // handler: errors escape to Node's default uncaught-exception printer
 // instead of oclif's renderer, and `flush()` is never invoked.
 // Destructure the functions explicitly so both paths run as intended.
+// Wrap `flush` so the command result is not passed as its `ms` timeout.
 const { handle } = require('@oclif/core/handle')
 const { flush } = require('@oclif/core/flush')
 
 require('../src/').run()
-  .then(flush)
+  .then(() => flush())
   .catch(handle)
