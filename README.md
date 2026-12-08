@@ -96,7 +96,7 @@ $ npm install -g @adobe/aio-cli
 $ aio COMMAND
 running command...
 $ aio (--version|-v)
-@adobe/aio-cli/11.1.4 darwin-arm64 node-v24.11.1
+@adobe/aio-cli/12.0.0 darwin-arm64 node-v24.23.0
 $ aio --help [COMMAND]
 USAGE
   $ aio COMMAND
@@ -132,6 +132,9 @@ USAGE
 * [`aio app config set`](#aio-app-config-set)
 * [`aio app config set lf`](#aio-app-config-set-lf)
 * [`aio app config set log-forwarding`](#aio-app-config-set-log-forwarding)
+* [`aio app console`](#aio-app-console)
+* [`aio app console open`](#aio-app-console-open)
+* [`aio app console where`](#aio-app-console-where)
 * [`aio app create [PATH]`](#aio-app-create-path)
 * [`aio app db col create COLLECTION`](#aio-app-db-col-create-collection)
 * [`aio app db col drop COLLECTION`](#aio-app-db-col-drop-collection)
@@ -191,8 +194,10 @@ USAGE
 * [`aio app list extension-points`](#aio-app-list-extension-points)
 * [`aio app list extensions`](#aio-app-list-extensions)
 * [`aio app logs`](#aio-app-logs)
+* [`aio app open`](#aio-app-open)
 * [`aio app pack [PATH]`](#aio-app-pack-path)
 * [`aio app run`](#aio-app-run)
+* [`aio app scan [PATH]`](#aio-app-scan-path)
 * [`aio app state del [KEYS]`](#aio-app-state-del-keys)
 * [`aio app state delete [KEYS]`](#aio-app-state-delete-keys)
 * [`aio app state get KEY`](#aio-app-state-get-key)
@@ -205,6 +210,7 @@ USAGE
 * [`aio app test`](#aio-app-test)
 * [`aio app undeploy`](#aio-app-undeploy)
 * [`aio app use [CONFIG_FILE_PATH]`](#aio-app-use-config_file_path)
+* [`aio app where`](#aio-app-where)
 * [`aio auth`](#aio-auth)
 * [`aio auth ctx`](#aio-auth-ctx)
 * [`aio auth login`](#aio-auth-login)
@@ -438,6 +444,9 @@ USAGE
 * [`aio rt rule ls`](#aio-rt-rule-ls)
 * [`aio rt rule status NAME`](#aio-rt-rule-status-name)
 * [`aio rt rule update NAME TRIGGER ACTION`](#aio-rt-rule-update-name-trigger-action)
+* [`aio rt sandbox`](#aio-rt-sandbox)
+* [`aio rt sandbox exec [COMMAND]`](#aio-rt-sandbox-exec-command)
+* [`aio rt sandbox run`](#aio-rt-sandbox-run)
 * [`aio rt trigger`](#aio-rt-trigger)
 * [`aio rt trigger create TRIGGERNAME`](#aio-rt-trigger-create-triggername)
 * [`aio rt trigger delete TRIGGERPATH`](#aio-rt-trigger-delete-triggerpath)
@@ -564,6 +573,9 @@ USAGE
 * [`aio runtime rule ls`](#aio-runtime-rule-ls)
 * [`aio runtime rule status NAME`](#aio-runtime-rule-status-name)
 * [`aio runtime rule update NAME TRIGGER ACTION`](#aio-runtime-rule-update-name-trigger-action)
+* [`aio runtime sandbox`](#aio-runtime-sandbox)
+* [`aio runtime sandbox exec [COMMAND]`](#aio-runtime-sandbox-exec-command)
+* [`aio runtime sandbox run`](#aio-runtime-sandbox-run)
 * [`aio runtime trigger`](#aio-runtime-trigger)
 * [`aio runtime trigger create TRIGGERNAME`](#aio-runtime-trigger-create-triggername)
 * [`aio runtime trigger delete TRIGGERPATH`](#aio-runtime-trigger-delete-triggerpath)
@@ -606,7 +618,7 @@ DESCRIPTION
   Create, run, test, and deploy Adobe I/O Apps
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/index.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/index.js)_
 
 ## `aio app add`
 
@@ -625,7 +637,7 @@ DESCRIPTION
   Add a new component to an existing Adobe I/O App
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/add/index.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/add/index.js)_
 
 ## `aio app add action`
 
@@ -651,7 +663,7 @@ ALIASES
   $ aio app add actions
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/add/action.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/add/action.js)_
 
 ## `aio app add actions`
 
@@ -694,7 +706,7 @@ DESCRIPTION
   Add CI files
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/add/ci.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/add/ci.js)_
 
 ## `aio app add db`
 
@@ -750,7 +762,7 @@ ALIASES
   $ aio app add events
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/add/event.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/add/event.js)_
 
 ## `aio app add events`
 
@@ -826,7 +838,7 @@ ALIASES
   $ aio app add extensions
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/add/extension.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/add/extension.js)_
 
 ## `aio app add extensions`
 
@@ -876,7 +888,7 @@ ALIASES
   $ aio app add services
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/add/service.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/add/service.js)_
 
 ## `aio app add services`
 
@@ -921,7 +933,7 @@ DESCRIPTION
   Add web assets support
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/add/web-assets.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/add/web-assets.js)_
 
 ## `aio app build`
 
@@ -943,16 +955,21 @@ FLAGS
       --[no-]force-build        [default: true] Force a build even if one already exists
       --version                 Show version
       --[no-]web-assets         [default: true] Build web-assets if any
-      --web-optimize            [default: false] Enable optimization (minification) of js/css/html
+      --[no-]web-optimize       [default: true if NODE_ENV=production, false otherwise] Enable optimization
+                                (minification) of js/css/html
 
 DESCRIPTION
   Build an Adobe I/O App
 
   Build the actions and web assets for an Adobe I/O App. Build is optimized to only build what is necessary.
   Use the --force-build flag to force a build even if one already exists.
+
+  Set AIO_RELOAD_CONFIG_ON_PRE_HOOKS=pre-app-build (or true) to reload app.config.yaml (and its included files) after
+  the
+  pre-app-build hook, so extensions added or removed by the hook are built, or skipped, in the same run.
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/build.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/build.js)_
 
 ## `aio app clean`
 
@@ -978,7 +995,7 @@ DESCRIPTION
   Note that this will require a full rebuild on your next build command.
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/clean.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/clean.js)_
 
 ## `aio app config`
 
@@ -1001,7 +1018,7 @@ ALIASES
   $ aio app config
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/config/index.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/config/index.js)_
 
 ## `aio app config get`
 
@@ -1023,7 +1040,7 @@ ALIASES
   $ aio app config get
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/config/get/index.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/config/get/index.js)_
 
 ## `aio app config get lf`
 
@@ -1088,7 +1105,7 @@ ALIASES
   $ aio app config get lf
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/config/get/log-forwarding.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/config/get/log-forwarding.js)_
 
 ## `aio app config get log-forwarding errors`
 
@@ -1111,7 +1128,7 @@ ALIASES
   $ aio app config get lf errors
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/config/get/log-forwarding/errors.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/config/get/log-forwarding/errors.js)_
 
 ## `aio app config set`
 
@@ -1133,7 +1150,7 @@ ALIASES
   $ aio app config set
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/config/set/index.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/config/set/index.js)_
 
 ## `aio app config set lf`
 
@@ -1177,7 +1194,73 @@ ALIASES
   $ aio app config set lf
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/config/set/log-forwarding.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/config/set/log-forwarding.js)_
+
+## `aio app console`
+
+Display Adobe Developer Console org/project/workspace configuration for this app
+
+```
+USAGE
+  $ aio app console [-v] [--version] [--config-validation]
+
+FLAGS
+  -v, --verbose                 Verbose output
+      --[no-]config-validation  [default: true] Validate the app configuration file(s) before continuing.
+      --version                 Show version
+
+DESCRIPTION
+  Display Adobe Developer Console org/project/workspace configuration for this app
+```
+
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/console/index.js)_
+
+## `aio app console open`
+
+Open the Adobe Developer Console workspace this app is set to use (as set by `aio app use`) in the default web browser
+
+```
+USAGE
+  $ aio app console open [-v] [--version] [--config-validation]
+
+FLAGS
+  -v, --verbose                 Verbose output
+      --[no-]config-validation  [default: true] Validate the app configuration file(s) before continuing.
+      --version                 Show version
+
+DESCRIPTION
+  Open the Adobe Developer Console workspace this app is set to use (as set by `aio app use`) in the default web browser
+
+ALIASES
+  $ aio app open
+```
+
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/console/open.js)_
+
+## `aio app console where`
+
+Display the Adobe Developer Console org/project/workspace configuration this app is set to use (as set by `aio app use`)
+
+```
+USAGE
+  $ aio app console where [-v] [--version] [--config-validation] [-j | -y]
+
+FLAGS
+  -j, --json                    Output json
+  -v, --verbose                 Verbose output
+  -y, --yml                     Output yml
+      --[no-]config-validation  [default: true] Validate the app configuration file(s) before continuing.
+      --version                 Show version
+
+DESCRIPTION
+  Display the Adobe Developer Console org/project/workspace configuration this app is set to use (as set by `aio app
+  use`)
+
+ALIASES
+  $ aio app where
+```
+
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/console/where.js)_
 
 ## `aio app create [PATH]`
 
@@ -1200,7 +1283,7 @@ DESCRIPTION
   Create a new Adobe I/O App with default parameters
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/create.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/create.js)_
 
 ## `aio app db col create COLLECTION`
 
@@ -2412,7 +2495,7 @@ DESCRIPTION
   Delete a component from an existing Adobe I/O App
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/delete/index.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/delete/index.js)_
 
 ## `aio app delete action [ACTION-NAME]`
 
@@ -2439,7 +2522,7 @@ ALIASES
   $ aio app delete actions
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/delete/action.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/delete/action.js)_
 
 ## `aio app delete actions [ACTION-NAME]`
 
@@ -2484,7 +2567,7 @@ DESCRIPTION
   Delete existing CI files
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/delete/ci.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/delete/ci.js)_
 
 ## `aio app delete ext`
 
@@ -2536,7 +2619,7 @@ ALIASES
   $ aio app delete extensions
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/delete/extension.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/delete/extension.js)_
 
 ## `aio app delete extensions`
 
@@ -2586,7 +2669,7 @@ ALIASES
   $ aio app delete services
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/delete/service.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/delete/service.js)_
 
 ## `aio app delete services`
 
@@ -2629,7 +2712,7 @@ DESCRIPTION
   Delete existing web assets
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/delete/web-assets.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/delete/web-assets.js)_
 
 ## `aio app deploy`
 
@@ -2663,7 +2746,8 @@ FLAGS
       --[no-]publish                [default: true] Publish extension(s) to Exchange
       --version                     Show version
       --[no-]web-assets             [default: true] Deploy web-assets if any
-      --web-optimize                [default: false] Enable optimization (minification) of web js/css/html
+      --[no-]web-optimize           [default: true if NODE_ENV=production, false otherwise] Enable optimization
+                                    (minification) of web js/css/html
 
 DESCRIPTION
   Deploy an Adobe I/O App
@@ -2674,9 +2758,15 @@ DESCRIPTION
   Deploy is optimized to only deploy what is necessary. Be aware that deploying actions will overwrite any previous
   deployments.
   Use the --force-deploy flag to force deploy changes, regardless of production Workspace being published in Exchange.
+
+  Set AIO_RELOAD_CONFIG_ON_PRE_HOOKS to reload app.config.yaml (and its included files) after a pre hook. The
+  pre-app-build hook
+  reloads the list of extensions, so added or removed extensions are built and deployed, or skipped, in the same run.
+  The pre-app-deploy hook refreshes the config of the extension being deployed. Use true for both, or a list of hook
+  names.
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/deploy.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/deploy.js)_
 
 ## `aio app dev`
 
@@ -2719,7 +2809,7 @@ DESCRIPTION
   Get action URLs
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/get-url.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/get-url.js)_
 
 ## `aio app info`
 
@@ -2742,7 +2832,7 @@ DESCRIPTION
   Display settings/configuration in use by an Adobe I/O App
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/info.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/info.js)_
 
 ## `aio app init [PATH]`
 
@@ -2786,7 +2876,7 @@ DESCRIPTION
   Create a new Adobe I/O App
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/init.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/init.js)_
 
 ## `aio app install PATH`
 
@@ -2811,7 +2901,7 @@ DESCRIPTION
   This command will support installing apps packaged by 'aio app pack'.
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/install.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/install.js)_
 
 ## `aio app list`
 
@@ -2830,7 +2920,7 @@ DESCRIPTION
   List components for Adobe I/O App
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/list/index.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/list/index.js)_
 
 ## `aio app list ext`
 
@@ -2904,7 +2994,7 @@ ALIASES
   $ aio app list extensions
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/list/extension.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/list/extension.js)_
 
 ## `aio app list extension-points`
 
@@ -2930,7 +3020,7 @@ ALIASES
   $ aio app list extension-points
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/list/extension-points.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/list/extension-points.js)_
 
 ## `aio app list extensions`
 
@@ -2979,7 +3069,27 @@ DESCRIPTION
   Fetch logs for an Adobe I/O App
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/logs.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/logs.js)_
+
+## `aio app open`
+
+Open the Adobe Developer Console workspace this app is set to use (as set by `aio app use`) in the default web browser
+
+```
+USAGE
+  $ aio app open [-v] [--version] [--config-validation]
+
+FLAGS
+  -v, --verbose                 Verbose output
+      --[no-]config-validation  [default: true] Validate the app configuration file(s) before continuing.
+      --version                 Show version
+
+DESCRIPTION
+  Open the Adobe Developer Console workspace this app is set to use (as set by `aio app use`) in the default web browser
+
+ALIASES
+  $ aio app open
+```
 
 ## `aio app pack [PATH]`
 
@@ -2987,7 +3097,7 @@ This command will support packaging apps for redistribution.
 
 ```
 USAGE
-  $ aio app pack [PATH] [-v] [--version] [--config-validation] [--lock-file] [-o <value>]
+  $ aio app pack [PATH] [-v] [--version] [--config-validation] [--scan] [--lock-file] [-o <value>]
 
 ARGUMENTS
   [PATH]  [default: .] Path to the app directory to package
@@ -2998,13 +3108,14 @@ FLAGS
       --[no-]config-validation  [default: true] Validate the app configuration file(s) before continuing.
       --[no-]lock-file          Include the package-lock.json file in the packaged app. When disabled, compatibility
                                 validation is skipped since the provisioner will use npm install instead of npm ci.
+      --[no-]scan               Scan for malware before packaging the app
       --version                 Show version
 
 DESCRIPTION
   This command will support packaging apps for redistribution.
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/pack.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/pack.js)_
 
 ## `aio app run`
 
@@ -3026,9 +3137,37 @@ FLAGS
 
 DESCRIPTION
   Run an Adobe I/O App
+
+  Set AIO_RELOAD_CONFIG_ON_PRE_HOOKS=pre-app-run (or true) to reload app.config.yaml (and its included files) after the
+  pre-app-run hook and run the refreshed config of the extension.
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/run.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/run.js)_
+
+## `aio app scan [PATH]`
+
+Scan an app package for malware and download its PDF report when available
+
+```
+USAGE
+  $ aio app scan [PATH] [-v] [--version] [--config-validation] [-o <value>] [--timeout <value>]
+
+ARGUMENTS
+  [PATH]  [default: .] Path to the app directory to scan
+
+FLAGS
+  -o, --output=<value>          Output path for the PDF report (default: system temp directory). Existing file is
+                                overwritten.
+  -v, --verbose                 Verbose output
+      --[no-]config-validation  [default: true] Validate the app configuration file(s) before continuing.
+      --timeout=<value>         [default: 600] Timeout in seconds for submission, polling and report download
+      --version                 Show version
+
+DESCRIPTION
+  Scan an app package for malware and download its PDF report when available
+```
+
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/scan.js)_
 
 ## `aio app state del [KEYS]`
 
@@ -3372,7 +3511,7 @@ DESCRIPTION
   If the extension has a hook called 'test' in its 'ext.config.yaml', the script specified will be run instead.
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/test.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/test.js)_
 
 ## `aio app undeploy`
 
@@ -3398,7 +3537,7 @@ DESCRIPTION
   Undeploys an Adobe I/O App
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/undeploy.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/undeploy.js)_
 
 ## `aio app use [CONFIG_FILE_PATH]`
 
@@ -3446,7 +3585,30 @@ DESCRIPTION
   page in https://developer.adobe.com/console/
 ```
 
-_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/14.10.0/src/commands/app/use.js)_
+_See code: [@adobe/aio-cli-plugin-app](https://github.com/adobe/aio-cli-plugin-app/blob/15.0.0/src/commands/app/use.js)_
+
+## `aio app where`
+
+Display the Adobe Developer Console org/project/workspace configuration this app is set to use (as set by `aio app use`)
+
+```
+USAGE
+  $ aio app where [-v] [--version] [--config-validation] [-j | -y]
+
+FLAGS
+  -j, --json                    Output json
+  -v, --verbose                 Verbose output
+  -y, --yml                     Output yml
+      --[no-]config-validation  [default: true] Validate the app configuration file(s) before continuing.
+      --version                 Show version
+
+DESCRIPTION
+  Display the Adobe Developer Console org/project/workspace configuration this app is set to use (as set by `aio app
+  use`)
+
+ALIASES
+  $ aio app where
+```
 
 ## `aio auth`
 
@@ -3666,7 +3828,7 @@ EXAMPLES
   $ aio autocomplete --refresh-cache
 ```
 
-_See code: [@oclif/plugin-autocomplete](https://github.com/oclif/plugin-autocomplete/blob/v3.2.50/src/commands/autocomplete/index.ts)_
+_See code: [@oclif/plugin-autocomplete](https://github.com/oclif/plugin-autocomplete/blob/v3.3.0/src/commands/autocomplete/index.ts)_
 
 ## `aio certificate`
 
@@ -3680,7 +3842,7 @@ DESCRIPTION
   Generate, fingerprint, or verify a certificate for use with Adobe I/O
 ```
 
-_See code: [@adobe/aio-cli-plugin-certificate](https://github.com/adobe/aio-cli-plugin-certificate/blob/2.1.0/src/commands/certificate/index.js)_
+_See code: [@adobe/aio-cli-plugin-certificate](https://github.com/adobe/aio-cli-plugin-certificate/blob/2.3.0/src/commands/certificate/index.js)_
 
 ## `aio certificate fingerprint FILE`
 
@@ -3697,7 +3859,7 @@ DESCRIPTION
   Compute the fingerprint of a public key certificate for use with Adobe I/O
 ```
 
-_See code: [@adobe/aio-cli-plugin-certificate](https://github.com/adobe/aio-cli-plugin-certificate/blob/2.1.0/src/commands/certificate/fingerprint.js)_
+_See code: [@adobe/aio-cli-plugin-certificate](https://github.com/adobe/aio-cli-plugin-certificate/blob/2.3.0/src/commands/certificate/fingerprint.js)_
 
 ## `aio certificate generate`
 
@@ -3726,7 +3888,7 @@ DESCRIPTION
   services.
 ```
 
-_See code: [@adobe/aio-cli-plugin-certificate](https://github.com/adobe/aio-cli-plugin-certificate/blob/2.1.0/src/commands/certificate/generate.js)_
+_See code: [@adobe/aio-cli-plugin-certificate](https://github.com/adobe/aio-cli-plugin-certificate/blob/2.3.0/src/commands/certificate/generate.js)_
 
 ## `aio certificate verify FILE`
 
@@ -3747,7 +3909,7 @@ DESCRIPTION
   Verifies that the certificate is valid, and/or will not expire in [--days] days from now.
 ```
 
-_See code: [@adobe/aio-cli-plugin-certificate](https://github.com/adobe/aio-cli-plugin-certificate/blob/2.1.0/src/commands/certificate/verify.js)_
+_See code: [@adobe/aio-cli-plugin-certificate](https://github.com/adobe/aio-cli-plugin-certificate/blob/2.3.0/src/commands/certificate/verify.js)_
 
 ## `aio config`
 
@@ -5221,7 +5383,7 @@ ALIASES
   $ aio plugins discover
 ```
 
-_See code: [src/commands/discover.ts](https://github.com/adobe/aio-cli/blob/11.1.4/src/commands/discover.ts)_
+_See code: [src/commands/discover.ts](https://github.com/adobe/aio-cli/blob/12.0.0/src/commands/discover.ts)_
 
 ## `aio event`
 
@@ -5240,7 +5402,7 @@ DESCRIPTION
   Manage your Adobe I/O Events
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/index.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/index.js)_
 
 ## `aio event eventmetadata`
 
@@ -5259,7 +5421,7 @@ DESCRIPTION
   Manage your Adobe I/O Events Providers' Event Metadata
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/eventmetadata/index.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/eventmetadata/index.js)_
 
 ## `aio event eventmetadata create PROVIDERID`
 
@@ -5283,7 +5445,7 @@ DESCRIPTION
   Create an Event Metadata for a Provider
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/eventmetadata/create.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/eventmetadata/create.js)_
 
 ## `aio event eventmetadata delete PROVIDERID [EVENTCODE]`
 
@@ -5306,7 +5468,7 @@ DESCRIPTION
   Delete Event Metadata for a Provider
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/eventmetadata/delete.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/eventmetadata/delete.js)_
 
 ## `aio event eventmetadata get PROVIDERID EVENTCODE`
 
@@ -5331,7 +5493,7 @@ DESCRIPTION
   Get details of an Event Code of a Provider
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/eventmetadata/get.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/eventmetadata/get.js)_
 
 ## `aio event eventmetadata list PROVIDERID`
 
@@ -5358,7 +5520,7 @@ ALIASES
   $ aio event eventmetadata ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/eventmetadata/list.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/eventmetadata/list.js)_
 
 ## `aio event eventmetadata ls PROVIDERID`
 
@@ -5408,7 +5570,7 @@ DESCRIPTION
   Update an Event Metadata for a Provider
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/eventmetadata/update.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/eventmetadata/update.js)_
 
 ## `aio event provider`
 
@@ -5427,7 +5589,7 @@ DESCRIPTION
   Manage your Adobe I/O Events Providers
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/provider/index.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/provider/index.js)_
 
 ## `aio event provider create`
 
@@ -5448,7 +5610,7 @@ DESCRIPTION
   Create a new Provider
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/provider/create.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/provider/create.js)_
 
 ## `aio event provider delete PROVIDERID`
 
@@ -5470,7 +5632,7 @@ DESCRIPTION
   Delete Provider by id
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/provider/delete.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/provider/delete.js)_
 
 ## `aio event provider get PROVIDERID`
 
@@ -5495,7 +5657,7 @@ DESCRIPTION
   Get details of Provider by id
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/provider/get.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/provider/get.js)_
 
 ## `aio event provider list`
 
@@ -5524,7 +5686,7 @@ ALIASES
   $ aio event provider ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/provider/list.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/provider/list.js)_
 
 ## `aio event provider ls`
 
@@ -5575,7 +5737,7 @@ DESCRIPTION
   Update an existing Provider
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/provider/update.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/provider/update.js)_
 
 ## `aio event reg`
 
@@ -5750,7 +5912,7 @@ ALIASES
   $ aio event reg
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/registration/index.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/registration/index.js)_
 
 ## `aio event registration create BODYJSONFILE`
 
@@ -5789,7 +5951,7 @@ ALIASES
   $ aio event reg create
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/registration/create.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/registration/create.js)_
 
 ## `aio event registration delete REGISTRATIONID`
 
@@ -5814,7 +5976,7 @@ ALIASES
   $ aio event reg delete
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/registration/delete.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/registration/delete.js)_
 
 ## `aio event registration get REGISTRATIONID`
 
@@ -5841,7 +6003,7 @@ ALIASES
   $ aio event reg get
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/registration/get.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/registration/get.js)_
 
 ## `aio event registration list`
 
@@ -5867,7 +6029,7 @@ ALIASES
   $ aio event reg ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.0/src/commands/event/registration/list.js)_
+_See code: [@adobe/aio-cli-plugin-events](https://github.com/adobe/aio-cli-plugin-events/blob/v4.2.1/src/commands/event/registration/list.js)_
 
 ## `aio event registration ls`
 
@@ -5911,7 +6073,7 @@ DESCRIPTION
   Display help for aio.
 ```
 
-_See code: [@oclif/plugin-help](https://github.com/oclif/plugin-help/blob/6.2.50/src/commands/help.ts)_
+_See code: [@oclif/plugin-help](https://github.com/oclif/plugin-help/blob/6.3.0/src/commands/help.ts)_
 
 ## `aio info`
 
@@ -6052,7 +6214,7 @@ EXAMPLES
   $ aio plugins
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.72/src/commands/plugins/index.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.5.2/src/commands/plugins/index.ts)_
 
 ## `aio plugins add PLUGIN`
 
@@ -6152,7 +6314,7 @@ EXAMPLES
   $ aio plugins inspect myplugin
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.72/src/commands/plugins/inspect.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.5.2/src/commands/plugins/inspect.ts)_
 
 ## `aio plugins install PLUGIN`
 
@@ -6201,7 +6363,7 @@ EXAMPLES
     $ aio plugins install someuser/someplugin
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.72/src/commands/plugins/install.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.5.2/src/commands/plugins/install.ts)_
 
 ## `aio plugins link PATH`
 
@@ -6232,7 +6394,7 @@ EXAMPLES
   $ aio plugins link myplugin
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.72/src/commands/plugins/link.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.5.2/src/commands/plugins/link.ts)_
 
 ## `aio plugins remove [PLUGIN]`
 
@@ -6273,7 +6435,7 @@ FLAGS
   --reinstall  Reinstall all plugins after uninstalling.
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.72/src/commands/plugins/reset.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.5.2/src/commands/plugins/reset.ts)_
 
 ## `aio plugins uninstall [PLUGIN]`
 
@@ -6301,7 +6463,7 @@ EXAMPLES
   $ aio plugins uninstall myplugin
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.72/src/commands/plugins/uninstall.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.5.2/src/commands/plugins/uninstall.ts)_
 
 ## `aio plugins unlink [PLUGIN]`
 
@@ -6345,7 +6507,7 @@ DESCRIPTION
   Update installed plugins.
 ```
 
-_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.4.72/src/commands/plugins/update.ts)_
+_See code: [@oclif/plugin-plugins](https://github.com/oclif/plugin-plugins/blob/5.5.2/src/commands/plugins/update.ts)_
 
 ## `aio report`
 
@@ -6383,7 +6545,7 @@ DESCRIPTION
   Clears all installed plugins.
 ```
 
-_See code: [src/commands/rollback.ts](https://github.com/adobe/aio-cli/blob/11.1.4/src/commands/rollback.ts)_
+_See code: [src/commands/rollback.ts](https://github.com/adobe/aio-cli/blob/12.0.0/src/commands/rollback.ts)_
 
 ## `aio rt`
 
@@ -10527,6 +10689,162 @@ ALIASES
   $ aio rt rule update
 ```
 
+## `aio rt sandbox`
+
+Manage runtime sandboxes
+
+```
+USAGE
+  $ aio rt sandbox [--cert] [--key] [--apiversion] [--apihost] [-u] [-i] [--debug <value>] [-v] [--version]
+    [--help]
+
+FLAGS
+  -i, --insecure       bypass certificate check
+  -u, --auth           [env: WHISK_AUTH] whisk auth
+  -v, --verbose        Verbose output
+      --apihost        [env: WHISK_APIHOST] whisk API host
+      --apiversion     [env: WHISK_APIVERSION] whisk API version
+      --cert           client cert
+      --debug=<value>  Debug level output
+      --help           Show help
+      --key            client key
+      --version        Show version
+
+DESCRIPTION
+  Manage runtime sandboxes
+
+ALIASES
+  $ aio rt sandbox
+```
+
+## `aio rt sandbox exec [COMMAND]`
+
+[Alpha] Sandboxes are in a closed alpha. Your namespace must have
+
+```
+USAGE
+  $ aio rt sandbox exec [COMMAND] [--cert] [--key] [--apiversion] [--apihost] [-u] [-i] [--debug <value>] [-v]
+    [--version] [--help] [-n <value>] [-e <value>...] [-p <value>...] [--max-lifetime <value>] [--command-timeout
+    <value>] [--fail-fast] [-f <value>]
+
+ARGUMENTS
+  [COMMAND]  command to run in the sandbox (quote multi-word commands)
+
+FLAGS
+  -e, --egress=<value>...        egress rule in host:port[:protocol][|METHOD:path] format, or "allow-all" (repeatable)
+  -f, --file=<value>             path to a file with a newline-separated list of commands to run
+  -i, --insecure                 bypass certificate check
+  -n, --name=<value>             [default: aio-sandbox] sandbox name
+  -p, --port=<value>...          Port to expose via a preview URL (repeatable)
+  -u, --auth                     [env: WHISK_AUTH] whisk auth
+  -v, --verbose                  Verbose output
+      --apihost                  [env: WHISK_APIHOST] whisk API host
+      --apiversion               [env: WHISK_APIVERSION] whisk API version
+      --cert                     client cert
+      --command-timeout=<value>  [default: 30000] per-command timeout in milliseconds
+      --debug=<value>            Debug level output
+      --fail-fast                stop execution when a command returns a non-zero exit code
+      --help                     Show help
+      --key                      client key
+      --max-lifetime=<value>     [default: 3600] maximum sandbox lifetime in seconds
+      --version                  Show version
+
+DESCRIPTION
+
+  [Alpha] Sandboxes are in a closed alpha. Your namespace must have
+  sandboxes enabled before you can use this command; contact Adobe to request
+  access.
+
+  Create a sandbox and run one or more commands non-interactively, then destroy it.
+
+  Provide a one-shot command as a quoted argument and/or a newline-separated list
+  of commands via --file. When both are given, the one-shot command runs first,
+  followed by the list in order.
+
+  Each command runs in a fresh process. Shell state (working directory, env
+  exports) does not persist between commands. Chain commands to work around
+  this: cd mydir && npm install
+
+  By default every command runs and the process exits with the last non-zero
+  exit code. Use --fail-fast to stop at the first failure. Each command is
+  capped at --command-timeout milliseconds (default 30000).
+
+  For an interactive session, use "aio runtime sandbox run" instead.
+
+ALIASES
+  $ aio rt sandbox exec
+
+EXAMPLES
+  $ aio rt sandbox exec "node --version"
+
+  $ aio rt sandbox exec --file commands.txt
+
+  $ aio rt sandbox exec "node --version" --file commands.txt
+
+  $ aio rt sandbox exec -e allow-all -p 5173 --file commands.txt
+
+  $ aio rt sandbox exec --fail-fast --command-timeout 120000 --file commands.txt
+```
+
+## `aio rt sandbox run`
+
+[Alpha] Sandboxes are in a closed alpha. Your namespace must have
+
+```
+USAGE
+  $ aio rt sandbox run [--cert] [--key] [--apiversion] [--apihost] [-u] [-i] [--debug <value>] [-v] [--version]
+    [--help] [-n <value>] [-e <value>...] [-p <value>...] [--max-lifetime <value>]
+
+FLAGS
+  -e, --egress=<value>...     egress rule in host:port[:protocol][|METHOD:path] format, or "allow-all" (repeatable)
+  -i, --insecure              bypass certificate check
+  -n, --name=<value>          [default: aio-sandbox] sandbox name
+  -p, --port=<value>...       Port to expose via a preview URL (repeatable)
+  -u, --auth                  [env: WHISK_AUTH] whisk auth
+  -v, --verbose               Verbose output
+      --apihost               [env: WHISK_APIHOST] whisk API host
+      --apiversion            [env: WHISK_APIVERSION] whisk API version
+      --cert                  client cert
+      --debug=<value>         Debug level output
+      --help                  Show help
+      --key                   client key
+      --max-lifetime=<value>  [default: 3600] maximum sandbox lifetime in seconds
+      --version               Show version
+
+DESCRIPTION
+
+  [Alpha] Sandboxes are in a closed alpha. Your namespace must have
+  sandboxes enabled before you can use this command; contact Adobe to request
+  access.
+
+  Create a sandbox and run commands against it interactively.
+
+  Each command you enter runs in a fresh process. Shell state (working directory,
+  env exports) does not persist between prompts. Chain commands to work
+  around this: cd mydir && npm install
+
+  During interactive sessions:
+  - Send text to stdin with the here-string operator:
+  command <<< "text"
+  - Start a background command and stream its output with:
+  .detached <command>
+  - Type exit or quit to destroy the sandbox.
+
+ALIASES
+  $ aio rt sandbox run
+
+EXAMPLES
+  $ aio rt sandbox run
+
+  $ aio rt sandbox run -n my-sandbox
+
+  $ aio rt sandbox run -p 3000 -p 8080
+
+  $ aio rt sandbox run -e allow-all
+
+  $ aio rt sandbox run -e "pypi.org:443" -e "api.github.com:443|GET:/repos/**"
+```
+
 ## `aio rt trigger`
 
 Manage your triggers
@@ -10826,7 +11144,7 @@ ALIASES
   $ aio rt
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/index.js)_
 
 ## `aio runtime action`
 
@@ -10856,7 +11174,7 @@ ALIASES
   $ aio rt action
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/action/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/action/index.js)_
 
 ## `aio runtime action create ACTIONNAME [ACTIONPATH]`
 
@@ -10913,7 +11231,7 @@ ALIASES
   $ aio rt action create
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/action/create.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/action/create.js)_
 
 ## `aio runtime action del ACTIONNAME`
 
@@ -10979,7 +11297,7 @@ ALIASES
   $ aio rt action del
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/action/delete.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/action/delete.js)_
 
 ## `aio runtime action get ACTIONNAME`
 
@@ -11013,7 +11331,7 @@ ALIASES
   $ aio rt action get
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/action/get.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/action/get.js)_
 
 ## `aio runtime action invoke ACTIONNAME`
 
@@ -11047,7 +11365,7 @@ ALIASES
   $ aio rt action invoke
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/action/invoke.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/action/invoke.js)_
 
 ## `aio runtime action list [PACKAGENAME]`
 
@@ -11089,7 +11407,7 @@ ALIASES
   $ aio rt actions ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/action/list.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/action/list.js)_
 
 ## `aio runtime action ls [PACKAGENAME]`
 
@@ -11186,7 +11504,7 @@ ALIASES
   $ aio rt action update
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/action/update.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/action/update.js)_
 
 ## `aio runtime actions list [PACKAGENAME]`
 
@@ -11296,7 +11614,7 @@ ALIASES
   $ aio rt activation
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/activation/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/activation/index.js)_
 
 ## `aio runtime activation get [ACTIVATIONID]`
 
@@ -11328,7 +11646,7 @@ ALIASES
   $ aio rt activation get
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/activation/get.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/activation/get.js)_
 
 ## `aio runtime activation list [ACTION_NAME]`
 
@@ -11374,7 +11692,7 @@ ALIASES
   $ aio rt activations ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/activation/list.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/activation/list.js)_
 
 ## `aio runtime activation log [ACTIVATIONID]`
 
@@ -11466,7 +11784,7 @@ ALIASES
   $ aio rt logs
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/activation/logs.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/activation/logs.js)_
 
 ## `aio runtime activation ls [ACTION_NAME]`
 
@@ -11541,7 +11859,7 @@ ALIASES
   $ aio rt activation result
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/activation/result.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/activation/result.js)_
 
 ## `aio runtime activations list [ACTION_NAME]`
 
@@ -11661,7 +11979,7 @@ ALIASES
   $ aio rt route
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/api/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/api/index.js)_
 
 ## `aio runtime api create [BASEPATH] [RELPATH] [APIVERB] [ACTION]`
 
@@ -11705,7 +12023,7 @@ ALIASES
   $ aio rt api create
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/api/create.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/api/create.js)_
 
 ## `aio runtime api delete BASEPATHORAPINAME [RELPATH] [APIVERB]`
 
@@ -11743,7 +12061,7 @@ ALIASES
   $ aio rt api delete
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/api/delete.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/api/delete.js)_
 
 ## `aio runtime api get BASEPATHORAPINAME`
 
@@ -11778,7 +12096,7 @@ ALIASES
   $ aio rt api get
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/api/get.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/api/get.js)_
 
 ## `aio runtime api list [BASEPATH] [RELPATH] [APIVERB]`
 
@@ -11822,7 +12140,7 @@ ALIASES
   $ aio rt route ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/api/list.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/api/list.js)_
 
 ## `aio runtime api ls [BASEPATH] [RELPATH] [APIVERB]`
 
@@ -11898,7 +12216,7 @@ ALIASES
   $ aio rt deploy
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/deploy/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/deploy/index.js)_
 
 ## `aio runtime deploy export`
 
@@ -11930,7 +12248,7 @@ ALIASES
   $ aio rt deploy export
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/deploy/export.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/deploy/export.js)_
 
 ## `aio runtime deploy report`
 
@@ -11962,7 +12280,7 @@ ALIASES
   $ aio rt deploy report
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/deploy/report.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/deploy/report.js)_
 
 ## `aio runtime deploy sync`
 
@@ -11996,7 +12314,7 @@ ALIASES
   $ aio rt deploy sync
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/deploy/sync.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/deploy/sync.js)_
 
 ## `aio runtime deploy undeploy`
 
@@ -12029,7 +12347,7 @@ ALIASES
   $ aio rt deploy undeploy
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/deploy/undeploy.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/deploy/undeploy.js)_
 
 ## `aio runtime deploy version`
 
@@ -12059,7 +12377,7 @@ ALIASES
   $ aio rt deploy version
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/deploy/version.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/deploy/version.js)_
 
 ## `aio runtime ip-list`
 
@@ -12081,7 +12399,7 @@ EXAMPLES
   $ aio runtime ip-list --help
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/ip-list/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/ip-list/index.js)_
 
 ## `aio runtime ip-list get`
 
@@ -12118,7 +12436,7 @@ EXAMPLES
   $ aio runtime ip-list get --accept-terms --contact-email platform-ops@example.com
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/ip-list/get.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/ip-list/get.js)_
 
 ## `aio runtime list`
 
@@ -12310,7 +12628,7 @@ ALIASES
   $ aio rt ns
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/index.js)_
 
 ## `aio runtime namespace get`
 
@@ -12347,7 +12665,7 @@ ALIASES
   $ aio rt ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/get.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/get.js)_
 
 ## `aio runtime namespace lf`
 
@@ -12665,7 +12983,7 @@ ALIASES
   $ aio rt ns ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/list.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/list.js)_
 
 ## `aio runtime namespace log-forwarding`
 
@@ -12701,7 +13019,7 @@ ALIASES
   $ aio rt ns lf
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/log-forwarding/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/log-forwarding/index.js)_
 
 ## `aio runtime namespace log-forwarding errors`
 
@@ -12737,7 +13055,7 @@ ALIASES
   $ aio rt ns lf errors
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/log-forwarding/errors.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/log-forwarding/errors.js)_
 
 ## `aio runtime namespace log-forwarding get`
 
@@ -12773,7 +13091,7 @@ ALIASES
   $ aio rt ns lf get
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/log-forwarding/get.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/log-forwarding/get.js)_
 
 ## `aio runtime namespace log-forwarding set`
 
@@ -12809,7 +13127,7 @@ ALIASES
   $ aio rt ns lf set
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/log-forwarding/set.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/log-forwarding/set.js)_
 
 ## `aio runtime namespace log-forwarding set adobe-io-runtime`
 
@@ -12845,7 +13163,7 @@ ALIASES
   $ aio rt ns lf set adobe-io-runtime
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/log-forwarding/set/adobe-io-runtime.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/log-forwarding/set/adobe-io-runtime.js)_
 
 ## `aio runtime namespace log-forwarding set azure-log-analytics`
 
@@ -12884,7 +13202,7 @@ ALIASES
   $ aio rt ns lf set azure-log-analytics
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/log-forwarding/set/azure-log-analytics.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/log-forwarding/set/azure-log-analytics.js)_
 
 ## `aio runtime namespace log-forwarding set new-relic`
 
@@ -12922,7 +13240,7 @@ ALIASES
   $ aio rt ns lf set new-relic
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/log-forwarding/set/new-relic.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/log-forwarding/set/new-relic.js)_
 
 ## `aio runtime namespace log-forwarding set splunk-hec`
 
@@ -12962,7 +13280,7 @@ ALIASES
   $ aio rt ns lf set splunk-hec
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/namespace/log-forwarding/set/splunk-hec.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/namespace/log-forwarding/set/splunk-hec.js)_
 
 ## `aio runtime namespace ls`
 
@@ -13691,7 +14009,7 @@ ALIASES
   $ aio rt pkg
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/package/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/package/index.js)_
 
 ## `aio runtime package bind PACKAGENAME BINDPACKAGENAME`
 
@@ -13729,7 +14047,7 @@ ALIASES
   $ aio rt pkg bind
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/package/bind.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/package/bind.js)_
 
 ## `aio runtime package create PACKAGENAME`
 
@@ -13769,7 +14087,7 @@ ALIASES
   $ aio rt pkg create
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/package/create.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/package/create.js)_
 
 ## `aio runtime package delete PACKAGENAME`
 
@@ -13792,7 +14110,7 @@ ALIASES
   $ aio rt pkg delete
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/package/delete.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/package/delete.js)_
 
 ## `aio runtime package get PACKAGENAME`
 
@@ -13824,7 +14142,7 @@ ALIASES
   $ aio rt pkg get
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/package/get.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/package/get.js)_
 
 ## `aio runtime package list [NAMESPACE]`
 
@@ -13866,7 +14184,7 @@ ALIASES
   $ aio rt pkg ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/package/list.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/package/list.js)_
 
 ## `aio runtime package ls [NAMESPACE]`
 
@@ -13946,7 +14264,7 @@ ALIASES
   $ aio rt pkg update
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/package/update.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/package/update.js)_
 
 ## `aio runtime pkg`
 
@@ -14378,7 +14696,7 @@ ALIASES
   $ aio rt property
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/property/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/property/index.js)_
 
 ## `aio runtime property get`
 
@@ -14415,7 +14733,7 @@ ALIASES
   $ aio rt prop get
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/property/get.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/property/get.js)_
 
 ## `aio runtime property set`
 
@@ -14448,7 +14766,7 @@ ALIASES
   $ aio rt prop set
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/property/set.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/property/set.js)_
 
 ## `aio runtime property unset`
 
@@ -14481,7 +14799,7 @@ ALIASES
   $ aio rt prop unset
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/property/unset.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/property/unset.js)_
 
 ## `aio runtime route`
 
@@ -14736,7 +15054,7 @@ ALIASES
   $ aio rt rule
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/rule/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/rule/index.js)_
 
 ## `aio runtime rule create NAME TRIGGER ACTION`
 
@@ -14773,7 +15091,7 @@ ALIASES
   $ aio rt rule create
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/rule/create.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/rule/create.js)_
 
 ## `aio runtime rule delete NAME`
 
@@ -14808,7 +15126,7 @@ ALIASES
   $ aio rt rule delete
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/rule/delete.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/rule/delete.js)_
 
 ## `aio runtime rule disable NAME`
 
@@ -14842,7 +15160,7 @@ ALIASES
   $ aio rt rule disable
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/rule/disable.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/rule/disable.js)_
 
 ## `aio runtime rule enable NAME`
 
@@ -14876,7 +15194,7 @@ ALIASES
   $ aio rt rule enable
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/rule/enable.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/rule/enable.js)_
 
 ## `aio runtime rule get NAME`
 
@@ -14909,7 +15227,7 @@ ALIASES
   $ aio rt rule get
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/rule/get.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/rule/get.js)_
 
 ## `aio runtime rule list`
 
@@ -14947,7 +15265,7 @@ ALIASES
   $ aio rt rule ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/rule/list.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/rule/list.js)_
 
 ## `aio runtime rule ls`
 
@@ -15016,7 +15334,7 @@ ALIASES
   $ aio rt rule status
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/rule/status.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/rule/status.js)_
 
 ## `aio runtime rule update NAME TRIGGER ACTION`
 
@@ -15053,7 +15371,169 @@ ALIASES
   $ aio rt rule update
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/rule/update.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/rule/update.js)_
+
+## `aio runtime sandbox`
+
+Manage runtime sandboxes
+
+```
+USAGE
+  $ aio runtime sandbox [--cert] [--key] [--apiversion] [--apihost] [-u] [-i] [--debug <value>] [-v] [--version]
+    [--help]
+
+FLAGS
+  -i, --insecure       bypass certificate check
+  -u, --auth           [env: WHISK_AUTH] whisk auth
+  -v, --verbose        Verbose output
+      --apihost        [env: WHISK_APIHOST] whisk API host
+      --apiversion     [env: WHISK_APIVERSION] whisk API version
+      --cert           client cert
+      --debug=<value>  Debug level output
+      --help           Show help
+      --key            client key
+      --version        Show version
+
+DESCRIPTION
+  Manage runtime sandboxes
+
+ALIASES
+  $ aio rt sandbox
+```
+
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/sandbox/index.js)_
+
+## `aio runtime sandbox exec [COMMAND]`
+
+[Alpha] Sandboxes are in a closed alpha. Your namespace must have
+
+```
+USAGE
+  $ aio runtime sandbox exec [COMMAND] [--cert] [--key] [--apiversion] [--apihost] [-u] [-i] [--debug <value>] [-v]
+    [--version] [--help] [-n <value>] [-e <value>...] [-p <value>...] [--max-lifetime <value>] [--command-timeout
+    <value>] [--fail-fast] [-f <value>]
+
+ARGUMENTS
+  [COMMAND]  command to run in the sandbox (quote multi-word commands)
+
+FLAGS
+  -e, --egress=<value>...        egress rule in host:port[:protocol][|METHOD:path] format, or "allow-all" (repeatable)
+  -f, --file=<value>             path to a file with a newline-separated list of commands to run
+  -i, --insecure                 bypass certificate check
+  -n, --name=<value>             [default: aio-sandbox] sandbox name
+  -p, --port=<value>...          Port to expose via a preview URL (repeatable)
+  -u, --auth                     [env: WHISK_AUTH] whisk auth
+  -v, --verbose                  Verbose output
+      --apihost                  [env: WHISK_APIHOST] whisk API host
+      --apiversion               [env: WHISK_APIVERSION] whisk API version
+      --cert                     client cert
+      --command-timeout=<value>  [default: 30000] per-command timeout in milliseconds
+      --debug=<value>            Debug level output
+      --fail-fast                stop execution when a command returns a non-zero exit code
+      --help                     Show help
+      --key                      client key
+      --max-lifetime=<value>     [default: 3600] maximum sandbox lifetime in seconds
+      --version                  Show version
+
+DESCRIPTION
+
+  [Alpha] Sandboxes are in a closed alpha. Your namespace must have
+  sandboxes enabled before you can use this command; contact Adobe to request
+  access.
+
+  Create a sandbox and run one or more commands non-interactively, then destroy it.
+
+  Provide a one-shot command as a quoted argument and/or a newline-separated list
+  of commands via --file. When both are given, the one-shot command runs first,
+  followed by the list in order.
+
+  Each command runs in a fresh process. Shell state (working directory, env
+  exports) does not persist between commands. Chain commands to work around
+  this: cd mydir && npm install
+
+  By default every command runs and the process exits with the last non-zero
+  exit code. Use --fail-fast to stop at the first failure. Each command is
+  capped at --command-timeout milliseconds (default 30000).
+
+  For an interactive session, use "aio runtime sandbox run" instead.
+
+ALIASES
+  $ aio rt sandbox exec
+
+EXAMPLES
+  $ aio runtime sandbox exec "node --version"
+
+  $ aio runtime sandbox exec --file commands.txt
+
+  $ aio runtime sandbox exec "node --version" --file commands.txt
+
+  $ aio runtime sandbox exec -e allow-all -p 5173 --file commands.txt
+
+  $ aio runtime sandbox exec --fail-fast --command-timeout 120000 --file commands.txt
+```
+
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/sandbox/exec.js)_
+
+## `aio runtime sandbox run`
+
+[Alpha] Sandboxes are in a closed alpha. Your namespace must have
+
+```
+USAGE
+  $ aio runtime sandbox run [--cert] [--key] [--apiversion] [--apihost] [-u] [-i] [--debug <value>] [-v] [--version]
+    [--help] [-n <value>] [-e <value>...] [-p <value>...] [--max-lifetime <value>]
+
+FLAGS
+  -e, --egress=<value>...     egress rule in host:port[:protocol][|METHOD:path] format, or "allow-all" (repeatable)
+  -i, --insecure              bypass certificate check
+  -n, --name=<value>          [default: aio-sandbox] sandbox name
+  -p, --port=<value>...       Port to expose via a preview URL (repeatable)
+  -u, --auth                  [env: WHISK_AUTH] whisk auth
+  -v, --verbose               Verbose output
+      --apihost               [env: WHISK_APIHOST] whisk API host
+      --apiversion            [env: WHISK_APIVERSION] whisk API version
+      --cert                  client cert
+      --debug=<value>         Debug level output
+      --help                  Show help
+      --key                   client key
+      --max-lifetime=<value>  [default: 3600] maximum sandbox lifetime in seconds
+      --version               Show version
+
+DESCRIPTION
+
+  [Alpha] Sandboxes are in a closed alpha. Your namespace must have
+  sandboxes enabled before you can use this command; contact Adobe to request
+  access.
+
+  Create a sandbox and run commands against it interactively.
+
+  Each command you enter runs in a fresh process. Shell state (working directory,
+  env exports) does not persist between prompts. Chain commands to work
+  around this: cd mydir && npm install
+
+  During interactive sessions:
+  - Send text to stdin with the here-string operator:
+  command <<< "text"
+  - Start a background command and stream its output with:
+  .detached <command>
+  - Type exit or quit to destroy the sandbox.
+
+ALIASES
+  $ aio rt sandbox run
+
+EXAMPLES
+  $ aio runtime sandbox run
+
+  $ aio runtime sandbox run -n my-sandbox
+
+  $ aio runtime sandbox run -p 3000 -p 8080
+
+  $ aio runtime sandbox run -e allow-all
+
+  $ aio runtime sandbox run -e "pypi.org:443" -e "api.github.com:443|GET:/repos/**"
+```
+
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/sandbox/run.js)_
 
 ## `aio runtime trigger`
 
@@ -15083,7 +15563,7 @@ ALIASES
   $ aio rt trigger
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/trigger/index.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/trigger/index.js)_
 
 ## `aio runtime trigger create TRIGGERNAME`
 
@@ -15123,7 +15603,7 @@ ALIASES
   $ aio rt trigger create
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/trigger/create.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/trigger/create.js)_
 
 ## `aio runtime trigger delete TRIGGERPATH`
 
@@ -15157,7 +15637,7 @@ ALIASES
   $ aio rt trigger delete
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/trigger/delete.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/trigger/delete.js)_
 
 ## `aio runtime trigger fire TRIGGERNAME`
 
@@ -15192,7 +15672,7 @@ ALIASES
   $ aio rt trigger fire
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/trigger/fire.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/trigger/fire.js)_
 
 ## `aio runtime trigger get TRIGGERPATH`
 
@@ -15225,7 +15705,7 @@ ALIASES
   $ aio rt trigger get
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/trigger/get.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/trigger/get.js)_
 
 ## `aio runtime trigger list`
 
@@ -15263,7 +15743,7 @@ ALIASES
   $ aio rt trigger ls
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/trigger/list.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/trigger/list.js)_
 
 ## `aio runtime trigger ls`
 
@@ -15338,7 +15818,7 @@ ALIASES
   $ aio rt trigger update
 ```
 
-_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.3.1/src/commands/runtime/trigger/update.js)_
+_See code: [@adobe/aio-cli-plugin-runtime](https://github.com/adobe/aio-cli-plugin-runtime/blob/8.5.0/src/commands/runtime/trigger/update.js)_
 
 ## `aio telemetry yes`
 
@@ -15357,7 +15837,7 @@ DESCRIPTION
   Allow the cli to collect anonymous usage data
 ```
 
-_See code: [@adobe/aio-cli-plugin-telemetry](https://github.com/adobe/aio-cli-plugin-telemetry/blob/v2.1.0/src/commands/telemetry/index.js)_
+_See code: [@adobe/aio-cli-plugin-telemetry](https://github.com/adobe/aio-cli-plugin-telemetry/blob/v2.2.0/src/commands/telemetry/index.js)_
 
 ## `aio templates`
 
@@ -15738,7 +16218,7 @@ DESCRIPTION
   - update user-installed plugins that are not core
 ```
 
-_See code: [src/commands/update.ts](https://github.com/adobe/aio-cli/blob/11.1.4/src/commands/update.ts)_
+_See code: [src/commands/update.ts](https://github.com/adobe/aio-cli/blob/12.0.0/src/commands/update.ts)_
 
 ## `aio where`
 
